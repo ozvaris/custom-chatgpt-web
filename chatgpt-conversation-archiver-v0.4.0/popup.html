@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Archiver</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 320px; padding: 14px; margin: 0; }
+    h1 { font-size: 16px; margin: 0 0 10px; }
+    p { font-size: 12px; line-height: 1.45; margin: 0 0 12px; color: #444; }
+    button { width: 100%; padding: 10px 12px; margin: 6px 0; cursor: pointer; }
+    #status { margin-top: 10px; font-size: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>ChatGPT Conversation Archiver</h1>
+  <p>Scans long conversations from top to bottom. Try not to interact heavily with the tab while scanning.</p>
+  <button id="scanJson">Scan and download JSON</button>
+  <button id="scanMd">Scan and download Markdown</button>
+  <button id="scanOdt">Scan and download ODT</button>
+  <button id="inspect">Inspect only</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+data/*.sqlite
+data/*.sqlite-*
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local
+docs/main-protocol-docs/*
+download/*
+!download/.gitkeep
+filtered-json/*
+!filtered-json/.gitkeep

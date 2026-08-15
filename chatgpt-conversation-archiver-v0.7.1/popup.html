@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Archiver</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 370px; padding: 14px; margin: 0; color: #1f1f1f; }
+    h1 { font-size: 16px; margin: 0 0 6px; }
+    h2 { font-size: 12px; margin: 14px 0 6px; color: #555; }
+    p { font-size: 12px; line-height: 1.45; margin: 0 0 10px; color: #555; }
+    button { width: 100%; padding: 10px 12px; margin: 5px 0; cursor: pointer; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+    button.primary { font-weight: 650; border-color: #777; }
+    button:disabled { opacity: .55; cursor: default; }
+    .row { display:flex; gap:6px; align-items:center; }
+    .row input { flex:1; min-width:0; padding:8px; border:1px solid #bbb; border-radius:7px; }
+    .row button { width:auto; white-space:nowrap; }
+    select { width:100%; padding:8px; border:1px solid #bbb; border-radius:7px; background:#fff; margin:4px 0 6px; }
+    #archiveState { padding: 8px; background:#f4f4f4; border-radius:8px; font-size:12px; white-space:pre-wrap; }
+    #status { margin-top: 10px; font-size: 12px; white-space: pre-wrap; line-height:1.4; }
+    .hint { font-size:11px; color:#666; }
+  </style>
+</head>
+<body>
+  <h1>ChatGPT Conversation Archiver v0.7</h1>
+  <p>Full, partial, and branch archives are remembered separately. Later, only the messages after the selected archive’s last saved point can be scanned.</p>
+
+  <div id="archiveState">Loading status...</div>
+
+  <h2>CREATE NEW ARCHIVE</h2>
+  <button class="primary" id="fullArchive">Save full conversation as main archive</button>
+  <button class="primary" id="autoBranch">Find branch marker automatically and archive below it</button>
+  <button id="toggleAnchors">Enable "Archive from here" buttons on USER messages</button>
+  <p class="hint">A manual selection also creates a saved partial archive; it is not a one-time file.</p>
+
+  <h2>UPDATE SAVED ARCHIVE</h2>
+  <select id="archiveSelect" aria-label="Archive to update"></select>
+  <button class="primary" id="updateArchive">Update selected archive — only after the last saved point</button>
+  <p class="hint">Whichever main, branch, or partial archive you select, only the content after that archive’s last saved point is scanned.</p>
+
+  <h2>SAVE LOCATION</h2>
+  <div id="storageState" class="hint">Loading save location…</div>
+  <button id="openStorageSettings">Choose / change save locations</button>
+  <p class="hint">You can select a local computer folder, a Google Drive for Desktop folder, or both. If none are selected, the legacy Downloads/ChatGPT-Archive method is used.</p>
+
+  <details>
+    <summary class="hint">Legacy Downloads subfolder setting</summary>
+    <div class="row">
+      <input id="archiveFolder" value="ChatGPT-Archive" aria-label="Archive subfolder" />
+      <button id="saveFolder">Save</button>
+    </div>
+  </details>
+
+  <h2>ADVANCED</h2>
+  <button id="inspect">Inspect full conversation only</button>
+  <button id="resetState">Reset saved archive state for this conversation/branch</button>
+
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

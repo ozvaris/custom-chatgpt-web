@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT Archiver — Save Locations</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 32px auto; padding: 0 20px 40px; color:#1f1f1f; }
+    h1 { font-size:24px; margin-bottom:8px; } h2 { font-size:17px; margin:0 0 10px; }
+    p { line-height:1.55; color:#555; }
+    .card { border:1px solid #d0d0d0; border-radius:12px; padding:16px; margin:14px 0; }
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    button { padding:9px 12px; border:1px solid #aaa; background:white; border-radius:8px; cursor:pointer; }
+    button.primary { font-weight:650; border-color:#666; }
+    button.danger { color:#8b1a1a; }
+    input[type="text"] { min-width:280px; flex:1; padding:8px; border:1px solid #bbb; border-radius:7px; }
+    .status { background:#f5f5f5; border-radius:8px; padding:10px; margin:8px 0; white-space:pre-wrap; font-size:13px; }
+    .hint { font-size:12px; color:#666; }
+    .ok { color:#146c2e; } .warn { color:#8a5a00; }
+  </style>
+</head>
+<body>
+  <h1>Save Locations</h1>
+  <p>You can write archives to any local computer folder, a Google Drive for Desktop synced folder, or <strong>both at once</strong>. During updates, files are overwritten with the same name instead of creating duplicate copies.</p>
+
+  <div class="card">
+    <h2>1. Primary save location</h2>
+    <label><input id="primaryEnabled" type="checkbox" /> Save to this location</label>
+    <div id="primaryStatus" class="status">No folder selected.</div>
+    <div class="row">
+      <button class="primary" id="choosePrimary">Choose / change folder</button>
+      <button id="permissionPrimary">Renew permission</button>
+      <button class="danger" id="clearPrimary">Clear selection</button>
+    </div>
+    <p class="hint">Optional subfolder to create automatically inside the selected folder:</p>
+    <div class="row"><input id="primarySubfolder" type="text" placeholder="Example: Story-Archive/Raw-Chats (optional)" /><button id="savePrimarySub">Save subfolder</button></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Backup save location</h2>
+    <label><input id="backupEnabled" type="checkbox" /> Save the same archive to this location too</label>
+    <div id="backupStatus" class="status">No folder selected.</div>
+    <div class="row">
+      <button class="primary" id="chooseBackup">Choose / change folder</button>
+      <button id="permissionBackup">Renew permission</button>
+      <button class="danger" id="clearBackup">Clear selection</button>
+    </div>
+    <p class="hint">For example, the primary location can be a local folder and the backup location can be a Google Drive folder.</p>
+    <div class="row"><input id="backupSubfolder" type="text" placeholder="Example: Story-Archive/Raw-Chats (optional)" /><button id="saveBackupSub">Save subfolder</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Behavior</h2>
+    <p>If no custom location is enabled, the extension uses the legacy browser <strong>Downloads/ChatGPT-Archive</strong> folder. If one or two custom locations are enabled, the archive is written directly into your selected folder(s).</p>
+    <button id="testWrite">Write a test file to active locations</button>
+    <div id="globalStatus" class="status">Ready.</div>
+  </div>
+
+  <script src="fs-db.js"></script>
+  <script src="storage.js"></script>
+</body>
+</html>

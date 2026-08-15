@@ -1,0 +1,43 @@
+{
+  "name": "chatgpt-content-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChatGPT HTML cevaplarını dokümanlar ve soru-cevap akışları halinde saklayan SQLite tabanlı Next.js içerik tarayıcısı.",
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=11.18.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "preview": "next start --port 4173",
+    "projects:list": "node --experimental-strip-types scripts/list-projects.ts",
+    "documents:list": "node --experimental-strip-types scripts/list-documents.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dompurify": "3.4.12",
+    "highlight.js": "^11.11.1",
+    "i18next": "^26.3.6",
+    "katex": "0.18.1",
+    "next": "16.2.12",
+    "playwright": "^1.62.1",
+    "pngjs": "^7.0.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-i18next": "^17.0.11"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.15.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.35.0",
+    "eslint-config-next": "16.2.12",
+    "typescript": "^5.9.0"
+  }
+}
